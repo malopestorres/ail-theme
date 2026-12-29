@@ -2538,6 +2538,21 @@ body.home .hero ~ * .btn-gold:hover {
 }
 .contact-map-btn:hover { background: var(--gold-pale); border-color: var(--gold); color: var(--gold-deep); }
 
+.contact-map-link { margin-top: clamp(24px, 4vw, 40px); }
+.map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: var(--gold-soft);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.map-link:hover { color: var(--gold-deep); text-decoration-color: var(--gold); }
+
 .maps-modal[hidden] { display: none; }
 .maps-modal {
   position: fixed;

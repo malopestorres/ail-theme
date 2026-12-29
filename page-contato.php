@@ -40,7 +40,7 @@ get_header();
 					</div>
 					<div class="contact-row">
 						<span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg></span>
-						<div><h3>Endereço</h3><p>Sede da Academia · Itapetinga, Bahia</p></div>
+						<div><h3>Endereço</h3><p>R. José Bonifácio, 46 - Centro, Itapetinga - BA, 45700-000</p></div>
 					</div>
 				</div>
 			</div>
@@ -80,14 +80,8 @@ get_header();
 			</div>
 		</div>
 
-		<div class="contact-map reveal">
-			<iframe title="Mapa da Academia Itapetinguense de Letras em Itapetinga, Bahia" src="https://www.google.com/maps/embed?pb=!1m3!2m1!1s-15.2462875,-40.2453737!6i17" width="600" height="420" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-			<div class="contact-map-label">
-				<p class="eyebrow">Endereço</p>
-				<h3>Academia Itapetinguense de Letras</h3>
-				<p>R. José Bonifácio, 46 - Centro, Itapetinga - BA, 45700-000</p>
-				<button class="btn btn-gold contact-map-btn" type="button" data-map-modal-open>Ver mapa <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-			</div>
+		<div class="contact-map-link reveal">
+			<a href="#" class="map-link" data-map-modal-open>Ver mapa <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 		</div>
 	</div>
 </section>
