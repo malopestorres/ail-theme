@@ -12,12 +12,25 @@ jobs:
       - name: Checkout código
         uses: actions/checkout@v4
 
+      - name: Verificar conectividade com o cPanel
+        run: |
+          echo "=== Conectividade ==="
+          curl -sk -m 15 -o /dev/null -w "%{http_code}" "https://${{ secrets.CPANEL_HOST }}:${{ secrets.CPANEL_PORT }}/login/?login_only=1"
+          echo ""
+
       - name: Login no cPanel e obter token de sessão
         id: login
         run: |
           LOGIN_RESP=$(curl -sk -m 30 -c /tmp/cpanel.cookies -X POST "https://${{ secrets.CPANEL_HOST }}:${{ secrets.CPANEL_PORT }}/login/?login_only=1" \
             -d "user=${{ secrets.CPANEL_USER }}&pass=${{ secrets.CPANEL_PASS }}&goto_uri=%2F")
-          TOKEN=$(echo "$LOGIN_RESP" | python3 -c "import sys,json;print(json.load(sys.stdin)['security_token'])")
+          echo "=== Resposta bruta do login ==="
+          echo "$LOGIN_RESP"
+          echo "=== Fim ==="
+          TOKEN=$(echo "$LOGIN_RESP" | jq -r '.security_token // empty')
+          if [ -z "$TOKEN" ]; then
+            echo "::error::Falha ao obter security_token do cPanel"
+            exit 1
+          fi
           echo "token=$TOKEN" >> $GITHUB_OUTPUT
           echo "Login cPanel OK"
 
@@ -35,7 +48,6 @@ jobs:
             TOTAL=$((TOTAL + 1))
             full="./$rel"
 
-            # rel já é relativo ao wp-content (ex: themes/ail-theme/style.css)
             DEST_DIR="${WP_CONTENT_DIR}/$(dirname "$rel")"
 
             resp=$(curl -sk -m 60 -b /tmp/cpanel.cookies -H "X-Requested-With: XMLHttpRequest" \
