@@ -23,7 +23,7 @@ get_header();
 		<div class="edital-card reveal">
 			<div>
 				<span class="status-pill is-open">Edital 2027</span>
-				<h2>4º Concurso Literário <em>Valdemar de Souza Ferraz.</em></h2>
+				<h2>4º Concurso Literário<br><em>Valdemar de Souza Ferraz.</em></h2>
 				<p>O 4º Concurso Literário da Academia Itapetinguense de Letras — Concurso Valdemar de Souza Ferraz — é dedicado ao gênero <strong>Contos</strong>, com temática livre e aberto ao público em geral.</p>
 				<p>Cada participante poderá inscrever apenas um conto inédito de até duas laudas (formato Word, Arial 12). O texto deve ser enviado em PDF, com pseudônimo, nome do conto e os dados da ficha de inscrição (anexo 1), acompanhado de uma foto digital, para <a href="mailto:concursoail@gmail.com">concursoail@gmail.com</a>.</p>
 				<p>A Comissão Organizadora, formada por três pessoas da sociedade civil de Itapetinga, selecionará os 10 melhores textos, que serão publicados no site da AIL junto com a foto do autor. Todos os candidatos receberão certificado de participação, e os três primeiros classificados receberão R$ 500,00, R$ 300,00 e R$ 200,00, respectivamente.</p>
