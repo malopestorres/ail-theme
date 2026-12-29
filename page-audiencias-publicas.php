@@ -20,15 +20,6 @@ get_header();
 
 <section class="section" id="audiencias">
 	<div class="container">
-		<div class="section-head reveal">
-			<div>
-				<p class="eyebrow">Audiências públicas</p>
-				<h2>A Academia na cidade.</h2>
-			</div>
-			<div class="head-aside">
-				<a class="link-arrow" href="<?php echo esc_url(home_url('/contato/')); ?>">Propor uma parceria <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-			</div>
-		</div>
 		<div class="audiencias-grid">
 			<a class="audiencia-card reveal" id="castro-alves" href="#audiencias" data-audiencia="castro-alves" data-audiencia-title="Castro Alves">
 				<div class="audiencia-media"><img src="<?php echo esc_url(AIL_THEME_URI . '/assets/img/audiencias/castro-alves.jpg'); ?>" alt="Audiência pública em homenagem a Castro Alves" loading="lazy" width="1344" height="756"></div>
