@@ -18,6 +18,52 @@ get_header();
 	</div>
 </section>
 
+<section class="section" id="catalogo">
+	<div class="container">
+		<div class="books-grid reveal">
+			<article class="book-card">
+				<div class="book-cover" aria-hidden="true">
+					<span class="book-cover-kicker">Academia Itapetinguense de Letras</span>
+					<span class="book-cover-title">Obra do<br>Presidente</span>
+					<span class="book-cover-foot">Livraria da AIL</span>
+				</div>
+				<div class="book-info">
+					<p class="eyebrow">Presidência</p>
+					<h3>Obra do presidente</h3>
+					<p>Livro de autoria do presidente em exercício da Academia, disponível para aquisição na livraria.</p>
+					<span class="book-status">Em breve</span>
+				</div>
+			</article>
+			<article class="book-card">
+				<div class="book-cover book-cover-alt" aria-hidden="true">
+					<span class="book-cover-kicker">Academia Itapetinguense de Letras</span>
+					<span class="book-cover-title">Poesia de<br>membro</span>
+					<span class="book-cover-foot">Livraria da AIL</span>
+				</div>
+				<div class="book-info">
+					<p class="eyebrow">Poesia</p>
+					<h3>Poesia de membro</h3>
+					<p>Livro de poesias publicado por acadêmico da AIL.</p>
+					<span class="book-status">Em breve</span>
+				</div>
+			</article>
+			<article class="book-card">
+				<div class="book-cover" aria-hidden="true">
+					<span class="book-cover-kicker">Academia Itapetinguense de Letras</span>
+					<span class="book-cover-title">Contos de<br>membro</span>
+					<span class="book-cover-foot">Livraria da AIL</span>
+				</div>
+				<div class="book-info">
+					<p class="eyebrow">Contos</p>
+					<h3>Contos de membro</h3>
+					<p>Coletânea de contos de autoria de um membro da Academia.</p>
+					<span class="book-status">Em breve</span>
+				</div>
+			</article>
+		</div>
+	</div>
+</section>
+
 <section class="section section-tight">
 	<div class="container">
 		<div class="statute-card reveal">
