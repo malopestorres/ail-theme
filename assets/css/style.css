@@ -2551,7 +2551,7 @@ body.home .hero ~ * .btn-gold:hover {
   font-size: 13px;
   font-weight: 500;
 }
-.map-link { display: inline-flex; align-items: baseline; gap: 6px; margin-top: 8px; }
+.map-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; }
 .map-link svg { width: 14px; height: 14px; flex-shrink: 0; }
 .map-link:hover { color: var(--gold-deep); text-decoration-color: var(--gold); }
 
