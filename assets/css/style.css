@@ -2330,6 +2330,8 @@ body.home .hero ~ * .btn-gold:hover {
 .edital-step:last-child { border-bottom: 0; }
 .edital-step span { color: var(--gold); font-family: var(--serif); font-size: 18px; line-height: 1.3; }
 .edital-step p { font-size: 13.5px; line-height: 1.5; }
+.edital-aside .edital-actions { flex-direction: column; margin-top: 28px; }
+.edital-aside .edital-actions .btn { width: 100%; }
 .steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

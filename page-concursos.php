@@ -27,10 +27,6 @@ get_header();
 				<p>O 4º Concurso Literário da Academia Itapetinguense de Letras — Concurso Valdemar de Souza Ferraz — é dedicado ao gênero <strong>Contos</strong>, com temática livre e aberto ao público em geral.</p>
 				<p>Cada participante poderá inscrever apenas um conto inédito de até duas laudas (formato Word, Arial 12). O texto deve ser enviado em PDF, com pseudônimo, nome do conto e os dados da ficha de inscrição (anexo 1), acompanhado de uma foto digital, para <a href="mailto:concursoail@gmail.com">concursoail@gmail.com</a>.</p>
 				<p>A Comissão Organizadora, formada por três pessoas da sociedade civil de Itapetinga, selecionará os 10 melhores textos, que serão publicados no site da AIL junto com a foto do autor. Todos os candidatos receberão certificado de participação, e os três primeiros classificados receberão R$ 500,00, R$ 300,00 e R$ 200,00, respectivamente.</p>
-				<div class="edital-actions">
-					<a class="btn btn-gold" href="<?php echo esc_url(AIL_THEME_URI . '/assets/files/edital-4-concurso-ail.docx'); ?>" download="Edital_4_Concurso_AIL.docx">Baixar o edital <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-					<a class="btn btn-outline" href="<?php echo esc_url(home_url('/contato/')); ?>">Tirar dúvidas <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-				</div>
 			</div>
 			<aside class="edital-aside">
 				<h3>Datas importantes</h3>
@@ -38,6 +34,10 @@ get_header();
 				<div class="edital-step"><span>02</span><p><strong>Seleção prévia</strong><br>05/05 a 15/05/2027</p></div>
 				<div class="edital-step"><span>03</span><p><strong>Vencedores</strong><br>Até 10/06/2027</p></div>
 				<div class="edital-step"><span>04</span><p><strong>Premiação</strong><br>Data a divulgar posteriormente</p></div>
+				<div class="edital-actions">
+					<a class="btn btn-gold" href="<?php echo esc_url(AIL_THEME_URI . '/assets/files/edital-4-concurso-ail.docx'); ?>" download="Edital_4_Concurso_AIL.docx">Baixar o edital <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+					<a class="btn btn-outline" href="<?php echo esc_url(home_url('/contato/')); ?>">Tirar dúvidas <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+				</div>
 			</aside>
 		</div>
 
