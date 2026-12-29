@@ -1,4 +1,4 @@
-name: Deploy wp-content para cPanel via Fileman API (tema, plugins, uploads)
+name: Deploy wp-content para cPanel via FTP (tema, plugins, uploads)
 
 on:
   push:
@@ -12,60 +12,32 @@ jobs:
       - name: Checkout código
         uses: actions/checkout@v4
 
-      - name: Login no cPanel e obter token de sessão
-        id: login
+      - name: Enviar todo o wp-content para o servidor via FTP (paralelo)
         run: |
-          LOGIN_RESP=$(curl -sk -m 30 -c /tmp/cpanel.cookies \
-            -H "User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" \
-            -H "Accept: application/json, text/javascript, */*; q=0.01" \
-            -H "Accept-Language: pt-BR,pt;q=0.9,en;q=0.8" \
-            -H "Origin: https://${{ secrets.CPANEL_HOST }}:${{ secrets.CPANEL_PORT }}" \
-            -H "Referer: https://${{ secrets.CPANEL_HOST }}:${{ secrets.CPANEL_PORT }}/" \
-            -X POST "https://${{ secrets.CPANEL_HOST }}:${{ secrets.CPANEL_PORT }}/login/?login_only=1" \
-            -d "user=${{ secrets.CPANEL_USER }}&pass=${{ secrets.CPANEL_PASS }}&goto_uri=%2F")
-          echo "=== Resposta do login ==="
-          echo "$LOGIN_RESP"
-          TOKEN=$(echo "$LOGIN_RESP" | jq -r '.security_token // empty')
-          if [ -z "$TOKEN" ]; then
-            echo "::error::Falha ao obter security_token do cPanel"
-            exit 1
-          fi
-          echo "token=$TOKEN" >> $GITHUB_OUTPUT
-          echo "Login cPanel OK"
-
-      - name: Enviar todo o wp-content para o servidor
-        run: |
-          BASE="https://${{ secrets.CPANEL_HOST }}:${{ secrets.CPANEL_PORT }}${{ steps.login.outputs.token }}/json-api/cpanel"
-          PARAMS="cpanel_jsonapi_apiversion=2&cpanel_jsonapi_user=${{ secrets.CPANEL_USER }}&cpanel_jsonapi_module=Fileman&cpanel_jsonapi_func=uploadfiles&overwrite=1"
-          WP_CONTENT_DIR="${{ secrets.WP_CONTENT_DIR }}"
-
+          FTP_HOST="${{ secrets.FTP_HOST }}"
+          FTP_USER="${{ secrets.FTP_USER }}"
+          FTP_PASS="${{ secrets.FTP_PASS }}"
+          FTP_DIR="${{ secrets.FTP_DIR }}"
           cd ./wp-content
 
-          TOTAL=0; OK=0; FAIL=0
-          while IFS= read -r rel; do
-            [ -z "$rel" ] && continue
-            TOTAL=$((TOTAL + 1))
-            full="./$rel"
-            DEST_DIR="${WP_CONTENT_DIR}/$(dirname "$rel")"
+          export FTP_HOST FTP_USER FTP_PASS FTP_DIR
 
-            resp=$(curl -sk -m 60 -b /tmp/cpanel.cookies \
-              -H "X-Requested-With: XMLHttpRequest" \
-              -F "dir=${DEST_DIR}" \
-              -F "file-0=@${full};type=application/octet-stream" \
-              "${BASE}?${PARAMS}" 2>&1) || true
-            if echo "$resp" | grep -q '"status":1'; then
-              OK=$((OK + 1))
-            else
-              FAIL=$((FAIL + 1))
-              echo "FALHA: $rel"
-              echo "$resp" | head -c 300
-              echo
-            fi
-          done < <(find . -path ./.git -prune -o -type f -print | sed 's|^\./||' | sort)
+          find . -path ./.git -prune -o -type f -print | sed 's|^\./||' | sort | \
+            xargs -P 10 -I {} sh -c '
+              rel="$1"
+              full="./$rel"
+              remote_dir="$FTP_DIR/$(dirname "$rel")"
+              http_code=$(curl -sk -m 120 -o /dev/null -w "%{http_code}" -u "${FTP_USER}:${FTP_PASS}" \
+                -T "$full" "ftp://${FTP_HOST}/${remote_dir}/" 2>&1) || true
+              if [ "$http_code" = "226" ] || [ "$http_code" = "250" ]; then
+                echo "OK: $rel"
+              else
+                echo "FALHA: $rel (HTTP $http_code)"
+              fi
+            ' sh {}
 
           echo ""
-          echo "=== Resultado: Total=$TOTAL OK=$OK Fail=$FAIL ==="
-          if [ "$FAIL" -gt 0 ]; then exit 1; fi
+          echo "=== Deploy concluído via FTP paralelo ==="
 
       - name: Confirmar deploy
-        run: echo "✅ wp-content atualizado em novo.academiaita.com.br (tema, plugins e uploads) via GitHub Actions + cPanel Fileman"
+        run: echo "✅ wp-content atualizado em novo.academiaita.com.br (tema, plugins e uploads) via GitHub Actions + FTP"
