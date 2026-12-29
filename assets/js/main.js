@@ -64,6 +64,52 @@
     ensureAnchorScroll(window.location.hash);
   }
 
+  /* ---------- Item ativo do menu (inclui âncoras e abas) ----------
+     Destaca o item correspondente à página/âncora atual e bloqueia clique
+     no item já ativo (sem href, sem tab e aria-disabled). */
+  var menuItems = Array.prototype.slice.call(document.querySelectorAll(".main-nav [data-ail-url]"));
+  var normPath = function (p) { return (p || "").replace(/\/+$/, ""); };
+
+  function syncMenuActive() {
+    var curPath = normPath(window.location.pathname);
+    var curHash = window.location.hash;
+    menuItems.forEach(function (el) {
+      var raw = el.getAttribute("data-ail-url");
+      if (!raw || raw === "#") return;
+      var u;
+      try {
+        u = new URL(raw, window.location.href);
+      } catch (error) {
+        return;
+      }
+      var match = normPath(u.pathname) === curPath && (!u.hash || u.hash === curHash);
+      el.classList.toggle("is-active", match);
+      if (match) {
+        el.setAttribute("aria-current", "page");
+        if (el.tagName === "A") {
+          if (el.hasAttribute("href")) {
+            el.setAttribute("data-ail-href", el.getAttribute("href"));
+            el.removeAttribute("href");
+          }
+          el.setAttribute("aria-disabled", "true");
+          el.setAttribute("tabindex", "-1");
+        }
+      } else {
+        el.removeAttribute("aria-current");
+        if (el.tagName === "A") {
+          if (el.hasAttribute("data-ail-href")) {
+            el.setAttribute("href", el.getAttribute("data-ail-href"));
+            el.removeAttribute("data-ail-href");
+          }
+          el.removeAttribute("aria-disabled");
+          el.removeAttribute("tabindex");
+        }
+      }
+    });
+  }
+  syncMenuActive();
+  window.addEventListener("hashchange", syncMenuActive);
+
   /* ---------- Menu mobile ---------- */
   if (toggle && nav) {
     var setMenu = function (open) {
@@ -129,6 +175,7 @@
       if (updateHash !== false) {
         history.replaceState(null, "", "#" + key);
       }
+      syncMenuActive();
     };
 
     tabs.forEach(function (tab) {

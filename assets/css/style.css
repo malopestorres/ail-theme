@@ -395,6 +395,16 @@ p { color: var(--muted); }
 }
 .dropdown a:hover { background: var(--paper); color: var(--ink); padding-left: 14px; }
 .dropdown .dropdown-disabled { opacity: 0.6; cursor: default; }
+.dropdown a.is-active,
+.dropdown span.is-active {
+  background: rgba(201, 169, 95, 0.14);
+  color: var(--gold);
+  padding-left: 14px;
+  font-weight: 600;
+  cursor: default;
+  pointer-events: none;
+}
+.nav-link.is-active { cursor: default; pointer-events: none; }
 
 .header-actions { display: flex; align-items: center; gap: 14px; flex: none; }
 .header-contact { min-height: 40px; padding: 10px 18px; font-size: 9.5px; }
@@ -2707,8 +2717,11 @@ body.home .hero ~ * .btn-gold:hover {
     visibility: visible;
   }
   .dropdown-title { margin: 5px 0 4px; padding: 0; }
-  .dropdown a { padding: 7px 0; font-size: 14px; }
+  .dropdown a,
+  .dropdown span.is-active { padding: 7px 0; font-size: 14px; }
   .dropdown a:hover { padding-left: 6px; }
+  .dropdown a.is-active,
+  .dropdown span.is-active { padding-left: 6px; }
   .mobile-nav-extra { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-top: 28px; }
   .mobile-nav-extra p {
     color: var(--muted-2);

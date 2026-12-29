@@ -186,10 +186,10 @@ add_action('init', 'ail_create_editais_cpt');
    ========================================================= */
 function ail_enqueue_assets() {
     // CSS principal do tema (todo o estilo do protótipo)
-    wp_enqueue_style('ail-style', AIL_THEME_URI . '/assets/css/style.css', [], '13.92', 'all');
+    wp_enqueue_style('ail-style', AIL_THEME_URI . '/assets/css/style.css', [], '13.93', 'all');
 
     // JS principal (menu mobile, scroll, reveal, etc.)
-    wp_enqueue_script('ail-main', AIL_THEME_URI . '/assets/js/main.js', [], '3.5', true);
+    wp_enqueue_script('ail-main', AIL_THEME_URI . '/assets/js/main.js', [], '3.6', true);
 
     // Ícone do site
     wp_enqueue_style('ail-favicon', AIL_THEME_URI . '/assets/img/favicon.svg', [], '1.0', 'any');
@@ -236,14 +236,19 @@ add_action('wp_print_footer_scripts', 'ail_remove_jquery_migrate', 100);
    6. Funções auxiliares
    ========================================================= */
 
-/* Retorna o link ativo para o menu com base na URL atual */
+/* Retorna o link ativo para o menu com base na URL atual
+   Links com âncora (#) são resolvidos no cliente via main.js (hash). */
 function ail_is_active($url) {
+    if ($url === '#' || $url === '') {
+        return '';
+    }
     $current = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
     $url_path = parse_url($url, PHP_URL_PATH);
-    if (rtrim($url_path, '/') === rtrim($current, '/')) {
-        return 'is-active';
+    $url_fragment = parse_url($url, PHP_URL_FRAGMENT);
+    if ($url_fragment) {
+        return '';
     }
-    return '';
+    return rtrim((string) $url_path, '/') === rtrim((string) $current, '/') ? 'is-active' : '';
 }
 
 /* Título da breadcrumb */
@@ -284,13 +289,19 @@ function ail_main_menu($theme_location = 'primary') {
     }
 
     // Itens sem link (URL "#") aparecem como texto, sem âncora clicável
+    // O item ativo vira <span> (sem acesso ao clique), mantendo data-ail-url para o JS
     $render_dropdown_child = function ($child) {
-        $c_active = ail_is_active($child->url);
         if ($child->url === '#' || $child->url === '') {
             echo '<span class="dropdown-disabled">' . esc_html($child->title) . '</span>';
             return;
         }
-        echo '<a class="' . esc_attr($c_active) . '" href="' . esc_url($child->url) . '">' . esc_html($child->title) . '</a>';
+        $c_active = ail_is_active($child->url);
+        $url_attr = ' data-ail-url="' . esc_url($child->url) . '"';
+        if ($c_active) {
+            echo '<span class="is-active" aria-current="page"' . $url_attr . '>' . esc_html($child->title) . '</span>';
+            return;
+        }
+        echo '<a' . $url_attr . ' href="' . esc_url($child->url) . '">' . esc_html($child->title) . '</a>';
     };
 
     echo '<ul class="nav-list">';
@@ -302,9 +313,12 @@ function ail_main_menu($theme_location = 'primary') {
             : '';
 
         echo '<li class="nav-item">';
-        echo '<a class="nav-link ' . esc_attr($active) . '" href="' . esc_url($item->url) . '"';
-        if ($active) echo ' aria-current="page"';
-        echo '>' . esc_html($item->title) . $chev . '</a>';
+        $url_attr = ' data-ail-url="' . esc_url($item->url) . '"';
+        if ($active) {
+            echo '<span class="nav-link is-active" aria-current="page"' . $url_attr . '>' . esc_html($item->title) . $chev . '</span>';
+        } else {
+            echo '<a class="nav-link"' . $url_attr . ' href="' . esc_url($item->url) . '">' . esc_html($item->title) . $chev . '</a>';
+        }
 
         if ($has_children) {
             // Dropdown largo para "A Academia" (2 colunas), padrão para os demais
