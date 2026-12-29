@@ -578,7 +578,7 @@ p { color: var(--muted); }
 .page-hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
-  align-items: end;
+  align-items: start;
   gap: clamp(28px, 5vw, 80px);
   margin-top: clamp(26px, 4vw, 44px);
 }
@@ -591,7 +591,6 @@ p { color: var(--muted); }
 .page-hero h1 em { color: var(--gold); font-weight: 300; }
 .page-lede {
   max-width: 430px;
-  padding-bottom: 6px;
   color: var(--muted);
   font-size: 14.5px;
   line-height: 1.75;
