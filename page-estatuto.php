@@ -28,7 +28,7 @@ get_header();
 				<p>Consulte as normas que regem a AIL, sua organização, seus fins e o funcionamento das cadeiras acadêmicas.</p>
 			</div>
 			<div class="statute-actions">
-				<a class="btn btn-gold" href="<?php echo esc_url(home_url('/contato/')); ?>">Solicitar o estatuto <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+				<a class="btn btn-gold" href="<?php echo esc_url(home_url('/contato/')); ?>">Solicitar o estatuto <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 				<a class="btn btn-ghost" href="<?php echo esc_url(home_url('/contato/')); ?>">Falar com a secretaria <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 			</div>
 		</div>
