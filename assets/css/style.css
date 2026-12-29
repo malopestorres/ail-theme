@@ -1655,6 +1655,7 @@ body.lightbox-open { overflow: hidden; }
 }
 .photo-print-back { position: absolute; top: 0; left: 0; transform: rotate(4deg) translate(6px, 6px); z-index: -1; }
 .photo-print-front { position: relative; transform: rotate(-2.5deg); }
+.figure-caption-centered { text-align: center; }
 .origin-split { align-items: start; }
 #sobre .split-copy h2 { white-space: nowrap; }
 .origin-card .figure-frame img { object-position: top center; }

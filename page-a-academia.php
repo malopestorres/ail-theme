@@ -36,7 +36,7 @@ get_header();
 					<img class="photo-print-back" src="<?php echo esc_url(AIL_THEME_URI . '/assets/img/inicio-da-ail.jpg'); ?>" alt="" aria-hidden="true" width="1397" height="736">
 					<img class="photo-print-front" src="<?php echo esc_url(AIL_THEME_URI . '/assets/img/inicio-da-ail.jpg'); ?>" alt="Registro do início da Academia Itapetinguense de Letras" width="1397" height="736">
 				</div>
-				<figcaption class="figure-caption">Início da Academia · Itapetinga, Bahia</figcaption>
+				<figcaption class="figure-caption figure-caption-centered">Início da Academia · Itapetinga, Bahia</figcaption>
 			</figure>
 		</div>
 	</div>
