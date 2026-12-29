@@ -21,8 +21,8 @@ get_header();
 <section class="section" id="estatuto">
 	<div class="container">
 		<div class="statute-card reveal">
+			<div class="statute-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h8l4 4v14H6V3Z" stroke="currentColor" stroke-width="1.5"/><path d="M14 3v5h5M9 12h6M9 16h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
 			<div>
-				<div class="statute-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h8l4 4v14H6V3Z" stroke="currentColor" stroke-width="1.5"/><path d="M14 3v5h5M9 12h6M9 16h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
 				<p class="eyebrow eyebrow-light">Documento institucional</p>
 				<h2>Estatuto da Academia.</h2>
 				<p>Consulte as normas que regem a AIL, sua organização, seus fins e o funcionamento das cadeiras acadêmicas.</p>

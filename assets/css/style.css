@@ -1830,11 +1830,11 @@ section.section:has(> .container > .contact-map) { padding-bottom: 0; }
 #estatuto { padding-top: 0; }
 #estatuto .statute-card { background: transparent; padding-top: clamp(20px, 2.5vw, 32px); }
 .statute-icon {
+  grid-column: 1 / -1;
   display: grid;
   place-items: center;
   width: 62px;
   height: 62px;
-  margin-bottom: 20px;
   border: 1px solid var(--line-strong);
   border-radius: 50%;
   background: rgba(201, 169, 95, 0.12);
