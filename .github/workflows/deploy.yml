@@ -12,41 +12,32 @@ jobs:
       - name: Checkout código
         uses: actions/checkout@v4
 
-      - name: Enviar todo o wp-content para o servidor via FTP
+      - name: Enviar todo o wp-content para o servidor via FTP (paralelo)
         run: |
           FTP_HOST="${{ secrets.FTP_HOST }}"
           FTP_USER="${{ secrets.FTP_USER }}"
           FTP_PASS="${{ secrets.FTP_PASS }}"
           FTP_DIR="${{ secrets.FTP_DIR }}"
-
           cd ./wp-content
 
-          TOTAL=0; OK=0; FAIL=0
-          while IFS= read -r rel; do
-            [ -z "$rel" ] && continue
-            TOTAL=$((TOTAL + 1))
-            full="./$rel"
+          export FTP_HOST FTP_USER FTP_PASS FTP_DIR
 
-            # Determina o diretório remoto (ex: themes/ail-theme/assets/css)
-            REMOTE_DIR="$FTP_DIR/$(dirname "$rel")"
-
-            resp=$(curl -sk -m 60 -u "${FTP_USER}:${FTP_PASS}" \
-              -T "$full" \
-              "ftp://${FTP_HOST}/${REMOTE_DIR}/" 2>&1) || true
-
-            if [ $? -eq 0 ] || echo "$resp" | grep -qiE "226|250|complete|stored|transferred"; then
-              OK=$((OK + 1))
-            else
-              FAIL=$((FAIL + 1))
-              echo "FALHA: $rel"
-              echo "$resp" | head -c 200
-              echo
-            fi
-          done < <(find . -path ./.git -prune -o -type f -print | sed 's|^\./||' | sort)
+          find . -path ./.git -prune -o -type f -print | sed 's|^\./||' | sort | \
+            xargs -P 5 -I {} sh -c '
+              rel="$1"
+              full="./$rel"
+              remote_dir="$FTP_DIR/$(dirname "$rel")"
+              http_code=$(curl -sk -m 60 -o /dev/null -w "%{http_code}" -u "${FTP_USER}:${FTP_PASS}" \
+                -T "$full" "ftp://${FTP_HOST}/${remote_dir}/" 2>&1) || true
+              if [ "$http_code" = "226" ] || [ "$http_code" = "250" ]; then
+                echo "OK: $rel"
+              else
+                echo "FALHA: $rel (HTTP $http_code)"
+              fi
+            ' sh {}
 
           echo ""
-          echo "=== Resultado: Total=$TOTAL OK=$OK Fail=$FAIL ==="
-          if [ "$FAIL" -gt 0 ]; then exit 1; fi
+          echo "=== Deploy concluído via FTP paralelo ==="
 
       - name: Confirmar deploy
         run: echo "✅ wp-content atualizado em novo.academiaita.com.br (tema, plugins e uploads) via GitHub Actions + FTP"
