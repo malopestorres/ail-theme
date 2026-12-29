@@ -1,4 +1,4 @@
-name: Deploy Tema + wp-content para cPanel
+name: Deploy wp-content para cPanel (tema, plugins, uploads)
 
 on:
   push:
@@ -21,21 +21,25 @@ jobs:
           echo "token=$TOKEN" >> $GITHUB_OUTPUT
           echo "Login cPanel OK"
 
-      - name: Enviar arquivos do wp-content para o servidor
+      - name: Enviar todo o wp-content para o servidor
         run: |
           BASE="https://${{ secrets.CPANEL_HOST }}:${{ secrets.CPANEL_PORT }}${{ steps.login.outputs.token }}/json-api/cpanel"
           PARAMS="cpanel_jsonapi_apiversion=2&cpanel_jsonapi_user=${{ secrets.CPANEL_USER }}&cpanel_jsonapi_module=Fileman&cpanel_jsonapi_func=uploadfiles&overwrite=1"
-          THEME_DIR="${{ secrets.WP_CONTENT_DIR }}/themes/ail-theme"
+          WP_CONTENT_DIR="${{ secrets.WP_CONTENT_DIR }}"
 
-          cd ./wp-content/themes/ail-theme
+          cd ./wp-content
 
           TOTAL=0; OK=0; FAIL=0
           while IFS= read -r rel; do
             [ -z "$rel" ] && continue
             TOTAL=$((TOTAL + 1))
             full="./$rel"
+
+            # rel já é relativo ao wp-content (ex: themes/ail-theme/style.css)
+            DEST_DIR="${WP_CONTENT_DIR}/$(dirname "$rel")"
+
             resp=$(curl -sk -m 60 -b /tmp/cpanel.cookies -H "X-Requested-With: XMLHttpRequest" \
-              -F "dir=${THEME_DIR}" \
+              -F "dir=${DEST_DIR}" \
               -F "file-0=@${full};type=application/octet-stream" \
               "${BASE}?${PARAMS}" 2>&1) || true
             if echo "$resp" | grep -q '"status":1'; then
@@ -53,4 +57,4 @@ jobs:
           if [ "$FAIL" -gt 0 ]; then exit 1; fi
 
       - name: Confirmar deploy
-        run: echo "✅ Tema atualizado em novo.academiaita.com.br via GitHub Actions"
+        run: echo "✅ wp-content atualizado em novo.academiaita.com.br (tema, plugins e uploads) via GitHub Actions"
