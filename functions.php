@@ -186,7 +186,7 @@ add_action('init', 'ail_create_editais_cpt');
    ========================================================= */
 function ail_enqueue_assets() {
     // CSS principal do tema (todo o estilo do protótipo)
-    wp_enqueue_style('ail-style', AIL_THEME_URI . '/assets/css/style.css', [], '13.93', 'all');
+    wp_enqueue_style('ail-style', AIL_THEME_URI . '/assets/css/style.css', [], '13.94', 'all');
 
     // JS principal (menu mobile, scroll, reveal, etc.)
     wp_enqueue_script('ail-main', AIL_THEME_URI . '/assets/js/main.js', [], '3.6', true);
