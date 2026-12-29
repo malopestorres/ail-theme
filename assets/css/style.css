@@ -1642,6 +1642,19 @@ body.lightbox-open { overflow: hidden; }
 }
 .figure-frame-tall { aspect-ratio: 4 / 5; }
 .figure-frame-wide { aspect-ratio: 640 / 337; }
+.photo-print { position: relative; isolation: isolate; margin: 22px 26px 34px; }
+.photo-print img {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-sizing: border-box;
+  padding: 12px 12px 34px;
+  background: #fff;
+  border: 1px solid rgba(30, 26, 20, 0.08);
+  box-shadow: 0 18px 38px rgba(24, 20, 15, 0.22), 0 4px 10px rgba(24, 20, 15, 0.12);
+}
+.photo-print-back { position: absolute; top: 0; left: 0; transform: rotate(4deg) translate(6px, 6px); z-index: -1; }
+.photo-print-front { position: relative; transform: rotate(-2.5deg); }
 .origin-split { align-items: start; }
 #sobre .split-copy h2 { white-space: nowrap; }
 .origin-card .figure-frame img { object-position: top center; }

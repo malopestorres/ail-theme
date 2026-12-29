@@ -32,8 +32,9 @@ get_header();
 				<a class="link-arrow" href="<?php echo esc_url(home_url('/academicos/')); ?>">Conheça os acadêmicos <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 			</div>
 			<figure class="reveal" data-delay="3">
-				<div class="figure-frame figure-frame-wide">
-					<img src="<?php echo esc_url(AIL_THEME_URI . '/assets/img/inicio-da-ail.jpg'); ?>" alt="Registro do início da Academia Itapetinguense de Letras" width="1397" height="736">
+				<div class="photo-print">
+					<img class="photo-print-back" src="<?php echo esc_url(AIL_THEME_URI . '/assets/img/inicio-da-ail.jpg'); ?>" alt="" aria-hidden="true" width="1397" height="736">
+					<img class="photo-print-front" src="<?php echo esc_url(AIL_THEME_URI . '/assets/img/inicio-da-ail.jpg'); ?>" alt="Registro do início da Academia Itapetinguense de Letras" width="1397" height="736">
 				</div>
 				<figcaption class="figure-caption">Início da Academia · Itapetinga, Bahia</figcaption>
 			</figure>
