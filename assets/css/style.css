@@ -1980,16 +1980,6 @@ body.home .hero ~ * .btn-gold:hover {
   color: var(--ink);
 }
 
-/* ---------- Página Diretoria ---------- */
-.diretoria-hero-copy { grid-column: 1 / -1; max-width: none; }
-.page-hero .diretoria-hero-copy h1 { white-space: nowrap; }
-.diretoria-hero-copy .page-lede { margin-top: 18px; max-width: 620px; }
-
-/* ---------- Página Presidentes ---------- */
-.presidentes-hero-copy { grid-column: 1 / -1; max-width: none; }
-.page-hero .presidentes-hero-copy h1 { white-space: nowrap; }
-.presidentes-hero-copy .page-lede { margin-top: 18px; max-width: 620px; }
-
 /* ---------- Página Acadêmicos ---------- */
 .tabs {
   display: flex;

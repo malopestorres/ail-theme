@@ -9,11 +9,11 @@ get_header();
 	<div class="container">
 		<nav class="breadcrumb" aria-label="Você está aqui"><a href="<?php echo esc_url(home_url('/')); ?>">Início</a><span class="sep">/</span><a href="<?php echo esc_url(home_url('/a-academia/')); ?>">A Academia</a><span class="sep">/</span><span>Presidentes</span></nav>
 		<div class="page-hero-grid">
-			<div class="presidentes-hero-copy">
+			<div>
 				<p class="eyebrow">Presidentes</p>
 				<h1>Uma linhagem <em>de dedicação.</em></h1>
-				<p class="page-lede">Desde 2000, a presidência da Academia acompanha a cidade e sustenta uma casa feita de memória, palavra e encontros.</p>
 			</div>
+			<p class="page-lede">Desde 2000, a presidência da Academia acompanha a cidade e sustenta uma casa feita de memória, palavra e encontros.</p>
 		</div>
 	</div>
 </section>

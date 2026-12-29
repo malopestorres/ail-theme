@@ -9,11 +9,11 @@ get_header();
 	<div class="container">
 		<nav class="breadcrumb" aria-label="Você está aqui"><a href="<?php echo esc_url(home_url('/')); ?>">Início</a><span class="sep">/</span><a href="<?php echo esc_url(home_url('/a-academia/')); ?>">A Academia</a><span class="sep">/</span><span>Diretoria</span></nav>
 		<div class="page-hero-grid">
-			<div class="diretoria-hero-copy">
+			<div>
 				<p class="eyebrow">Diretoria</p>
 				<h1>Quem conduz <em>a Academia.</em></h1>
-				<p class="page-lede">A gestão 2026–2027 reúne seis acadêmicos à frente das decisões, dos encontros e da vida cotidiana da instituição.</p>
 			</div>
+			<p class="page-lede">A gestão 2026–2027 reúne seis acadêmicos à frente das decisões, dos encontros e da vida cotidiana da instituição.</p>
 		</div>
 	</div>
 </section>
