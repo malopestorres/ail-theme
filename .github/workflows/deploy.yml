@@ -1,0 +1,56 @@
+name: Deploy Tema + wp-content para cPanel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Login no cPanel e obter token de sessão
+        id: login
+        run: |
+          LOGIN_RESP=$(curl -sk -m 30 -c /tmp/cpanel.cookies -X POST "https://${{ secrets.CPANEL_HOST }}:${{ secrets.CPANEL_PORT }}/login/?login_only=1" \
+            -d "user=${{ secrets.CPANEL_USER }}&pass=${{ secrets.CPANEL_PASS }}&goto_uri=%2F")
+          TOKEN=$(echo "$LOGIN_RESP" | python3 -c "import sys,json;print(json.load(sys.stdin)['security_token'])")
+          echo "token=$TOKEN" >> $GITHUB_OUTPUT
+          echo "Login cPanel OK"
+
+      - name: Enviar arquivos do wp-content para o servidor
+        run: |
+          BASE="https://${{ secrets.CPANEL_HOST }}:${{ secrets.CPANEL_PORT }}${{ steps.login.outputs.token }}/json-api/cpanel"
+          PARAMS="cpanel_jsonapi_apiversion=2&cpanel_jsonapi_user=${{ secrets.CPANEL_USER }}&cpanel_jsonapi_module=Fileman&cpanel_jsonapi_func=uploadfiles&overwrite=1"
+          THEME_DIR="${{ secrets.WP_CONTENT_DIR }}/themes/ail-theme"
+
+          cd ./wp-content/themes/ail-theme
+
+          TOTAL=0; OK=0; FAIL=0
+          while IFS= read -r rel; do
+            [ -z "$rel" ] && continue
+            TOTAL=$((TOTAL + 1))
+            full="./$rel"
+            resp=$(curl -sk -m 60 -b /tmp/cpanel.cookies -H "X-Requested-With: XMLHttpRequest" \
+              -F "dir=${THEME_DIR}" \
+              -F "file-0=@${full};type=application/octet-stream" \
+              "${BASE}?${PARAMS}" 2>&1) || true
+            if echo "$resp" | grep -q '"status":1'; then
+              OK=$((OK + 1))
+            else
+              FAIL=$((FAIL + 1))
+              echo "FALHA: $rel"
+              echo "$resp" | head -c 300
+              echo
+            fi
+          done < <(find . -path ./.git -prune -o -type f -print | sed 's|^\./||' | sort)
+
+          echo ""
+          echo "=== Resultado: Total=$TOTAL OK=$OK Fail=$FAIL ==="
+          if [ "$FAIL" -gt 0 ]; then exit 1; fi
+
+      - name: Confirmar deploy
+        run: echo "✅ Tema atualizado em novo.academiaita.com.br via GitHub Actions"
