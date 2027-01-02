@@ -97,14 +97,6 @@ function ail_get_instagram_posts( $username = 'academiadeletras.ita', $limit = 6
 		return $cached;
 	}
 
-	// Último cache válido persistido no banco (sobrevive à expiração dos transients
-	// quando o Instagram bloqueia requisições do servidor com tela de login).
-	$backup = get_option( 'ail_instagram_posts_backup', array() );
-	if ( is_array( $backup ) && ! empty( $backup ) ) {
-		set_transient( $key, $backup, 15 * MINUTE_IN_SECONDS );
-		return $backup;
-	}
-
 	$response = wp_remote_get(
 		'https://www.instagram.com/' . rawurlencode( $username ) . '/',
 		array(
@@ -126,15 +118,20 @@ function ail_get_instagram_posts( $username = 'academiadeletras.ita', $limit = 6
 		if ( ! empty( $posts ) ) {
 			$posts = array_slice( $posts, 0, $limit );
 			set_transient( $key, $posts, 15 * MINUTE_IN_SECONDS );
-			set_transient( $key . '_stale', $posts, 30 * DAY_IN_SECONDS );
+			set_transient( $key . '_stale', $posts, 7 * DAY_IN_SECONDS );
 			update_option( 'ail_instagram_posts_backup', $posts, false );
 			return $posts;
 		}
 	}
 
-	// Fallback: último cache válido se o Instagram indisponibilizar temporariamente.
+	// Fallback: só entra se a busca ao vivo falhar. Assim, quando o Instagram
+	// voltar a responder, os posts novos aparecem em até 15 minutos.
 	$stale = get_transient( $key . '_stale' );
+	if ( ! is_array( $stale ) || empty( $stale ) ) {
+		$stale = get_option( 'ail_instagram_posts_backup', array() );
+	}
 	if ( is_array( $stale ) && ! empty( $stale ) ) {
+		set_transient( $key, $stale, 15 * MINUTE_IN_SECONDS );
 		return $stale;
 	}
 
