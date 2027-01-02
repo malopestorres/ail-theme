@@ -97,6 +97,14 @@ function ail_get_instagram_posts( $username = 'academiadeletras.ita', $limit = 6
 		return $cached;
 	}
 
+	// Último cache válido persistido no banco (sobrevive à expiração dos transients
+	// quando o Instagram bloqueia requisições do servidor com tela de login).
+	$backup = get_option( 'ail_instagram_posts_backup', array() );
+	if ( is_array( $backup ) && ! empty( $backup ) ) {
+		set_transient( $key, $backup, 15 * MINUTE_IN_SECONDS );
+		return $backup;
+	}
+
 	$response = wp_remote_get(
 		'https://www.instagram.com/' . rawurlencode( $username ) . '/',
 		array(
@@ -118,7 +126,8 @@ function ail_get_instagram_posts( $username = 'academiadeletras.ita', $limit = 6
 		if ( ! empty( $posts ) ) {
 			$posts = array_slice( $posts, 0, $limit );
 			set_transient( $key, $posts, 15 * MINUTE_IN_SECONDS );
-			set_transient( $key . '_stale', $posts, DAY_IN_SECONDS );
+			set_transient( $key . '_stale', $posts, 30 * DAY_IN_SECONDS );
+			update_option( 'ail_instagram_posts_backup', $posts, false );
 			return $posts;
 		}
 	}
